@@ -1,5 +1,16 @@
 {
 	"texts": {
+		"setting.gameVersion": "Versão do jogo",
+		"setting.gameVersion.about": "Escolha o Data.rsdk da mesma data. As duas edições de julho usam os mesmos dados.",
+		"setting.gameVersion.option.auto": "Automático",
+		"error.version_mismatch": "Data.rsdk incompatível com a versão escolhida ou alterado.",
+		"setting.gameVersion.option.20170829": "29/08/2017",
+		"setting.gameVersion.option.20170830": "30/08/2017",
+		"setting.gameVersion.option.20170906": "06/09/2017",
+		"setting.gameVersion.option.20170925": "25/09/2017",
+		"setting.gameVersion.option.20180717": "17/07/2018",
+		"setting.gameVersion.option.20180718": "18/07/2018",
+		"setting.gameVersion.option.20190312": "12/03/2019",
 		"error.could_not_be_read_whole": "%1 não pôde ser lido por inteiro.",
 		"error.engine_did_not_open_its": "O motor não abriu o seu dispositivo de som.",
 		"error.engine_did_not_start_the": "O motor não iniciou: o arquivo de dados não é de Sonic Mania, nem é um arquivo de dados do Retro Engine v5.",

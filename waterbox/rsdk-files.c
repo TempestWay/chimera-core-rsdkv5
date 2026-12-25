@@ -206,6 +206,17 @@ static int read_pack(char *err, int errsize)
 	return 1;
 }
 
+#include "versions.h"
+
+int rsdk_pack_revision(char *err, int errsize)
+{
+	char selected[24] = "auto";
+	wbx_setting_str("gameVersion", selected, sizeof selected);
+	int revision = mania_revision(selected, g_pack_size, mz_crc32(0, g_pack, g_pack_size));
+	if (!revision) snprintf(err, (size_t)errsize, "error.version_mismatch");
+	return revision;
+}
+
 /* The project's save data (the savedata slot, chimera#302): the files the
  * game writes (SaveData.bin and the rest) as Export Save Data wrote them, put
  * in place here at Init, before the seal, so they are part of the machine as

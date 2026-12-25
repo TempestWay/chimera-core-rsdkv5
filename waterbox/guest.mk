@@ -12,7 +12,7 @@
 .DEFAULT_GOAL := all
 include sources.mk
 
-B      := $(ROOT)/build/guest
+B      := $(ROOT)/build/guest$(suffix_dir)
 MBUILD := $(MB)/build/meson-cpp
 SR     := $(MBUILD)/guest-sysroot
 GCCVER := $(shell gcc -dumpfullversion)
@@ -51,6 +51,8 @@ CODEC_OBJS := $(patsubst $(ROOT)/extern/%.c,$(B)/codec/%.o,$(OGG_SRCS) $(THEORA_
 RSDK_OBJS := $(patsubst $(RSDK)/%.cpp,$(B)/rsdk/%.o,$(RSDK_SRCS))
 MANIA_OBJS := $(patsubst $(MANIA)/%.c,$(B)/mania/%.o,$(MANIA_SRCS))
 CORE_OBJS := $(addprefix $(B)/core/,$(addsuffix .o,$(CORE_C_NAMES) $(CORE_CXX_NAMES))) $(B)/core/mania-state.o
+
+include revisions.mk
 
 all: $(B)/core.wbx
 
@@ -93,7 +95,7 @@ $(B)/core/%.o: %.cpp $(CORE_HDRS) $(PATCH_STAMP) $(INC_DIR)/SDL2/.stamp $(B)/fla
 
 # the guest kit's link recipe (the DOSBox-X core's): the large code model's
 # --no-relax, the weak pthread pulls libgcc_eh needs, cxxglue for the unwinder
-$(B)/core.wbx: $(CORE_OBJS) $(RSDK_OBJS) $(MANIA_OBJS) $(CODEC_OBJS) $(SDL_OBJS)
+$(B)/core.wbx: $(COMMON_OBJS) $(ENGINES) $(CODEC_OBJS) $(SDL_OBJS)
 	$(CXX) -static -no-pie -Wl,--eh-frame-hdr -Wl,-O2 -Wl,--no-relax -Wl,--strip-debug -Wl,-z,stack-size=8388608 \
 		-T $(MB)/source/guest/linkscript.T \
 		-Wl,-u,pthread_once -Wl,-u,pthread_cond_wait -Wl,-u,pthread_cond_broadcast -Wl,-u,pthread_key_create \
@@ -106,6 +108,6 @@ $(B)/core.wbx: $(CORE_OBJS) $(RSDK_OBJS) $(MANIA_OBJS) $(CODEC_OBJS) $(SDL_OBJS)
 	mv $@.tmp $@
 
 clean:
-	rm -rf $(B)
+	rm -rf $(B) $(B)-rev1 $(B)-rev2
 
 .PHONY: all clean

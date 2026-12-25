@@ -19,6 +19,8 @@
 #define WBX_WINDOWS_IMPLEMENTATION
 #include <waterbox_windows.h>
 
+ECL_INVISIBLE uint32_t g_video[RSDK_VIDEO_MAX_WIDTH * RSDK_VIDEO_MAX_HEIGHT];
+
 static char g_load_error[1024];
 
 /* buttons set one at a time (SetButton) and the packed mask of FrameAdvance:

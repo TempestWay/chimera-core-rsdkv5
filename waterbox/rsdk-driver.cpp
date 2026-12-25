@@ -78,7 +78,7 @@ Driver g;
  * drawn. Every frame drawn writes the whole picture again and nothing
  * reads it back, so it is only output. Its size stays in the state and
  * is set on every frame, drawn or not. */
-ECL_INVISIBLE uint32_t g_video[RSDK_VIDEO_MAX_WIDTH * RSDK_VIDEO_MAX_HEIGHT];
+extern "C" uint32_t g_video[RSDK_VIDEO_MAX_WIDTH * RSDK_VIDEO_MAX_HEIGHT];
 
 /* the engine's mask for each button (Input.hpp KeyMasks) */
 const int32 k_masks[RSDK_BTN_PER_PLAYER] = {
@@ -133,7 +133,7 @@ int rsdkdrv_init(char *err, int errsize)
 	}
 	g.video_w = g.settings.screen_width;
 	g.video_h = RSDK_VIDEO_HEIGHT;
-	if (!rsdk_files_load(&g.settings, err, errsize)) return 0;
+
 
 	/* upstream's RSDK_main: the game's logic handed to the engine, the
 	 * engine's function table made, then the engine started */
@@ -142,7 +142,9 @@ int rsdkdrv_init(char *err, int errsize)
 	linkGameLogic = (LogicLinkHandle)LinkGameLogicDLL;
 	/* the Plus content, off unless the project's setting asks (patches/0002:
 	 * the build is RSDK_AUTOBUILD, which would keep it off) */
+#if RETRO_REV02
 	SKU::chimeraPlusSetting = g.settings.plus ? true : false;
+#endif
 	InitCoreAPI();
 	InitRetroEngine(1, argv);
 	if (!RenderDevice::isRunning || !engine.initialized)
@@ -239,4 +241,10 @@ int rsdkdrv_input_was_read(void) { return RenderDevice::isRunning ? g.read : 0; 
 
 uint64_t rsdkdrv_frames(void) { return g.frames; }
 
+#include "revisions.h"
+#define BIND(result, name, args, call) rsdkdrv_##name,
+extern const struct mania_engine ENGINE_NAME(RETRO_REVISION) = {
+	rsdkdrv_init, MANIA_API(BIND)
+};
+#undef BIND
 } // extern "C"

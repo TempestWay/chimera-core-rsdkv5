@@ -79,7 +79,11 @@ RSDK_SRCS := $(addprefix $(RSDK)/RSDKv5/RSDK/,$(addsuffix .cpp,$(RSDK_NAMES))) \
 #                            not loaded from a library
 #   RSDK_AUTOBUILD=1         every DLC flag off, as the licence requires of a
 #                            build given to anyone (RETRO_DISABLE_PLUS)
-RSDK_DEFS := -DRSDK_USE_SDL2=1 -DRETRO_REVISION=3 -DRETRO_USE_MOD_LOADER=1 -DRETRO_MOD_LOADER_VER=2 -DRSDK_CHIMERA_MOD_FS=1 \
+REV ?= 3
+GAME_1 := 3
+GAME_2 := 5
+GAME_3 := 6
+RSDK_DEFS := -DRSDK_USE_SDL2=1 -DRETRO_REVISION=$(REV) -DRETRO_USE_MOD_LOADER=1 -DRETRO_MOD_LOADER_VER=2 -DRSDK_CHIMERA_MOD_FS=1 \
 	-DRETRO_STANDALONE=0 -DRSDK_AUTOBUILD=1 -DRETRO_DISABLE_LOG=0 -DRETRO_USE_ORIGINAL_CODE=0 \
 	'-DRETRO_DEV_EXTRA="Chimera"'
 RSDK_CXXFLAGS_COMMON := -std=gnu++17 -O2 $(NO_BUILTIN_MATH) $(RSDK_DEFS) -I. -I$(INC_DIR) -I$(SDL)/include $(CODEC_INCS) \
@@ -93,15 +97,15 @@ RSDK_CXXFLAGS_COMMON := -std=gnu++17 -O2 $(NO_BUILTIN_MATH) $(RSDK_DEFS) -I. -I$
 # function addresses ("not drowning when suspended to a pull chain in HCZ");
 # GCC's -O2 does the same merging (-fipa-icf), so it is off here too.
 MANIA_SRCS := $(MANIA)/SonicMania/Game.c $(MANIA)/SonicMania/Objects/All.c
-MANIA_DEFS := -DRETRO_REVISION=3 -DRETRO_USE_MOD_LOADER=1 -DRETRO_MOD_LOADER_VER=2 -DGAME_INCLUDE_EDITOR=1 \
-	-DMANIA_PREPLUS=0 -DMANIA_FIRST_RELEASE=0 -DGAME_VERSION=6
+MANIA_DEFS := -DRETRO_REVISION=$(REV) -DRETRO_USE_MOD_LOADER=1 -DRETRO_MOD_LOADER_VER=2 -DGAME_INCLUDE_EDITOR=1 \
+	-DMANIA_PREPLUS=$(if $(filter 1,$(REV)),1,0) -DMANIA_FIRST_RELEASE=0 -DGAME_VERSION=$(GAME_$(REV))
 MANIA_CFLAGS_COMMON := -std=gnu11 -O2 -fno-ipa-icf $(NO_BUILTIN_MATH) $(MANIA_DEFS) -I$(MANIA)/SonicMania \
 	-I$(MANIA)/SonicMania/Objects
 
 # ---- the core
-CORE_C_NAMES := rsdk-files seams detmath wbx-entry
+CORE_C_NAMES := rsdk-files seams detmath wbx-entry dispatch
 CORE_CXX_NAMES := rsdk-driver game-state
-CORE_HDRS := rsdk-driver.h mania-state.h mod-fs.hpp $(wildcard compat/*/*.h)
+CORE_HDRS := rsdk-driver.h mania-state.h revisions.h versions.h mod-fs.hpp $(wildcard compat/*/*.h)
 CORE_CFLAGS_COMMON := -std=gnu11 -O2 -I$(INC_DIR) -I$(SDL)/include -I$(RSDK)/dependencies/all
 CORE_CXXFLAGS_COMMON := $(RSDK_CXXFLAGS_COMMON)
 

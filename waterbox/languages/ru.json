@@ -1,5 +1,16 @@
 {
 	"texts": {
+		"setting.gameVersion": "Game Version",
+		"setting.gameVersion.about": "Supply the matching Data.rsdk. Both July builds share the same data.",
+		"setting.gameVersion.option.auto": "Auto Detect",
+		"error.version_mismatch": "Data.rsdk is modified or does not match the selected game version.",
+		"setting.gameVersion.option.20170829": "2017-08-29",
+		"setting.gameVersion.option.20170830": "2017-08-30",
+		"setting.gameVersion.option.20170906": "2017-09-06",
+		"setting.gameVersion.option.20170925": "2017-09-25",
+		"setting.gameVersion.option.20180717": "2018-07-17",
+		"setting.gameVersion.option.20180718": "2018-07-18",
+		"setting.gameVersion.option.20190312": "2019-03-12",
 		"error.could_not_be_read_whole": "%1 не удалось прочитать целиком.",
 		"error.engine_did_not_open_its": "Движок не открыл своё звуковое устройство.",
 		"error.engine_did_not_start_the": "Движок не запустился: файл данных — не из Sonic Mania или не файл данных Retro Engine v5.",

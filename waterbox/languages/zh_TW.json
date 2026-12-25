@@ -1,5 +1,16 @@
 {
 	"texts": {
+		"setting.gameVersion": "Game Version",
+		"setting.gameVersion.about": "Supply the matching Data.rsdk. Both July builds share the same data.",
+		"setting.gameVersion.option.auto": "Auto Detect",
+		"error.version_mismatch": "Data.rsdk is modified or does not match the selected game version.",
+		"setting.gameVersion.option.20170829": "2017-08-29",
+		"setting.gameVersion.option.20170830": "2017-08-30",
+		"setting.gameVersion.option.20170906": "2017-09-06",
+		"setting.gameVersion.option.20170925": "2017-09-25",
+		"setting.gameVersion.option.20180717": "2018-07-17",
+		"setting.gameVersion.option.20180718": "2018-07-18",
+		"setting.gameVersion.option.20190312": "2019-03-12",
 		"error.could_not_be_read_whole": "無法完整讀取 %1。",
 		"error.engine_did_not_open_its": "引擎無法開啟它的音效裝置。",
 		"error.engine_did_not_start_the": "引擎無法啟動：資料檔不是《Sonic Mania》的，或不是 Retro Engine v5 的資料檔。",

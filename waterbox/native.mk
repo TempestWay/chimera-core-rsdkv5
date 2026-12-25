@@ -8,7 +8,7 @@
 .DEFAULT_GOAL := all
 include sources.mk
 
-B := $(ROOT)/build/native
+B := $(ROOT)/build/native$(suffix_dir)
 MBINCS := -Inative-shim -I$(MB)/source/guest/include -I$(MB)/extern/jsmn
 
 SDL_CFLAGS := $(SDL_CFLAGS_COMMON) $(SDL_WARN)
@@ -25,6 +25,8 @@ CODEC_OBJS := $(patsubst $(ROOT)/extern/%.c,$(B)/codec/%.o,$(OGG_SRCS) $(THEORA_
 RSDK_OBJS := $(patsubst $(RSDK)/%.cpp,$(B)/rsdk/%.o,$(RSDK_SRCS))
 MANIA_OBJS := $(patsubst $(MANIA)/%.c,$(B)/mania/%.o,$(MANIA_SRCS))
 CORE_OBJS := $(addprefix $(B)/core/,$(addsuffix .o,$(CORE_C_NAMES) $(CORE_CXX_NAMES))) $(B)/core/mania-state.o
+
+include revisions.mk
 
 all: $(B)/run-native $(B)/run-wbx
 
@@ -64,7 +66,7 @@ $(B)/core/run-native.o: run-native.c gate-harness.h rsdk-driver.h $(B)/flags
 	@mkdir -p $(dir $@)
 	gcc -O2 -Wall -DGATE_NATIVE -I. -c -o $@ $<
 
-$(B)/run-native: $(CORE_OBJS) $(RSDK_OBJS) $(MANIA_OBJS) $(CODEC_OBJS) $(SDL_OBJS) $(B)/core/run-native.o
+$(B)/run-native: $(COMMON_OBJS) $(ENGINES) $(CODEC_OBJS) $(SDL_OBJS) $(B)/core/run-native.o
 	g++ -o $@ $^ $(WRAP_FLAGS) -lm
 
 # run-wbx links the miniBox host library
@@ -73,6 +75,6 @@ $(B)/run-wbx: run-wbx.c gate-harness.h rsdk-driver.h $(B)/flags
 	gcc -O2 -Wall -I. -I$(MB)/source/host -o $@ run-wbx.c $(MBHOST)/libminiboxhost.so -Wl,-rpath,$(MBHOST)
 
 clean:
-	rm -rf $(B)
+	rm -rf $(B) $(B)-rev1 $(B)-rev2
 
 .PHONY: all clean

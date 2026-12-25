@@ -91,6 +91,7 @@ struct rsdk_settings
 	char username[32];   /* username, the name the game shows for the player */
 };
 void rsdk_settings_read(struct rsdk_settings *s);
+int rsdk_pack_revision(char *err, int errsize);
 int rsdk_files_load(const struct rsdk_settings *s, char *err, int errsize);
 
 /* The files the game wrote (SaveData.bin and the rest; not Settings.ini, not
