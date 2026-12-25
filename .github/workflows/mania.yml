@@ -1,0 +1,42 @@
+name: Mania multiversion
+on:
+  push:
+    branches: [feature/mania-versions]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - run: git -C extern/RSDKv5 submodule update --init --depth 1 dependencies/all/tinyxml2 dependencies/all/stb_vorbis
+      - uses: actions/checkout@v4
+        with:
+          repository: ToolAssisted-run/chimera-common-minibox
+          ref: d675069680e060c1307453bc2833b99f3006594e
+          path: kit
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y meson ninja-build
+      - uses: actions/cache@v4
+        id: kit
+        with:
+          path: kit/build/meson-cpp
+          key: guest-ubuntu24-d6750696-v1
+      - if: steps.kit.outputs.cache-hit != 'true'
+        run: |
+          meson setup kit/build/meson-cpp kit -Dguest_cpp=true
+          ninja -C kit/build/meson-cpp > kit.log || { tail -100 kit.log; exit 1; }
+      - name: Build for Chimera 414da0c9
+        env:
+          CORE_VERSION: ${{ github.sha }}
+        run: |
+          ./waterbox/build-package.sh -m kit || { grep -E 'error:|undefined reference' build/package-make.log | head -50; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rsdkv5-x86_64
+          path: build/package/rsdkv5.chimeraCore
+          if-no-files-found: error
