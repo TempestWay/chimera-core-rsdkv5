@@ -86,7 +86,9 @@ GAME_3 := 6
 RSDK_DEFS := -DRSDK_USE_SDL2=1 -DRETRO_REVISION=$(REV) -DRETRO_USE_MOD_LOADER=1 -DRETRO_MOD_LOADER_VER=2 -DRSDK_CHIMERA_MOD_FS=1 \
 	-DRETRO_STANDALONE=0 -DRSDK_AUTOBUILD=1 -DRETRO_DISABLE_LOG=0 -DRETRO_USE_ORIGINAL_CODE=0 \
 	'-DRETRO_DEV_EXTRA="Chimera"'
-RSDK_CXXFLAGS_COMMON := -std=gnu++17 -O2 $(NO_BUILTIN_MATH) $(RSDK_DEFS) -I. -I$(INC_DIR) -I$(SDL)/include $(CODEC_INCS) \
+# GNU unique symbols survive objcopy's localization pass. Emit ordinary
+# weak definitions so each partial link can keep its own C++ statics.
+RSDK_CXXFLAGS_COMMON := -fno-gnu-unique -std=gnu++17 -O2 $(NO_BUILTIN_MATH) $(RSDK_DEFS) -I. -I$(INC_DIR) -I$(SDL)/include $(CODEC_INCS) \
 	-I$(RSDK)/RSDKv5 -I$(RSDK)/dependencies/all -I$(RSDK)/dependencies/all/iniparser -I$(RSDK)/dependencies/all/tinyxml2 \
 	-I$(MANIA)/SonicMania
 
