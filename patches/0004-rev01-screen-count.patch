@@ -1,0 +1,10 @@
+diff --git a/RSDKv5/RSDK/Graphics/SDL2/SDL2RenderDevice.cpp b/RSDKv5/RSDK/Graphics/SDL2/SDL2RenderDevice.cpp
+--- a/RSDKv5/RSDK/Graphics/SDL2/SDL2RenderDevice.cpp
++++ b/RSDKv5/RSDK/Graphics/SDL2/SDL2RenderDevice.cpp
+@@ -480,5 +480,5 @@
+     int32 screenWidth = 0;
+ #endif
+-    for (int32 s = 0; s < 4; ++s) {
++    for (int32 s = 0; s < SCREEN_COUNT; ++s) {
+         if (videoSettings.pixHeight > maxPixHeight)
+             maxPixHeight = videoSettings.pixHeight;
