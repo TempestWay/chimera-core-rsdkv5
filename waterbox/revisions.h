@@ -25,7 +25,7 @@
     X(long, random_seed, (void), ()) \
     X(void, audio_open, (SDL_AudioCallback cb, void *user), (cb, user))
 struct mania_engine {
-	int (*init)(char *, int);
+	int (*init)(const struct rsdk_settings *, char *, int);
 #define FIELD(result, name, args, call) result (*name) args;
 	MANIA_API(FIELD)
 #undef FIELD

@@ -45,6 +45,7 @@
 #include <waterbox_slots.h>
 
 #include "rsdk-driver.h"
+#include "versions.h"
 
 /* A text a person reads is a key of languages/en.json, each of its
  * arguments after a TEXT_ARG (chimera docs/translations.md). TEXT_ARG is a
@@ -205,8 +206,6 @@ static int read_pack(char *err, int errsize)
 	g_pack_size = (size_t)size;
 	return 1;
 }
-
-#include "versions.h"
 
 int rsdk_pack_revision(char *err, int errsize)
 {

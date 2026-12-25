@@ -13,6 +13,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: true
+      - name: Check automatic detection and all 49 manual combinations
+        run: |
+          mkdir -p "$RUNNER_TEMP/negative/tests"
+          cp waterbox/tests/versions.c "$RUNNER_TEMP/negative/tests/"
+          sed 's/0xc8cbb1b0/0xc8cbb1b1/' waterbox/versions.h > "$RUNNER_TEMP/negative/versions.h"
+          gcc -std=c11 "$RUNNER_TEMP/negative/tests/versions.c" -o "$RUNNER_TEMP/negative-test"
+          if "$RUNNER_TEMP/negative-test"; then exit 1; fi
+          gcc -std=c11 -Wall -Werror waterbox/tests/versions.c -o "$RUNNER_TEMP/check-versions"
+          "$RUNNER_TEMP/check-versions"
       - run: git -C extern/RSDKv5 submodule update --init --depth 1 dependencies/all/tinyxml2 dependencies/all/stb_vorbis
       - uses: actions/checkout@v4
         with:
@@ -21,7 +30,7 @@ jobs:
           path: kit
           persist-credentials: false
       - run: sudo apt-get update -qq && sudo apt-get install -y meson ninja-build
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         id: kit
         with:
           path: kit/build/meson-cpp
@@ -30,6 +39,11 @@ jobs:
         run: |
           meson setup kit/build/meson-cpp kit -Dguest_cpp=true
           ninja -C kit/build/meson-cpp > kit.log || { tail -100 kit.log; exit 1; }
+      - if: steps.kit.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: kit/build/meson-cpp
+          key: guest-ubuntu24-d6750696-v1
       - name: Build for Chimera 414da0c9
         env:
           CORE_VERSION: ${{ github.sha }}

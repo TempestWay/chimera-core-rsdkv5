@@ -69,7 +69,7 @@ RSDK_SRCS := $(addprefix $(RSDK)/RSDKv5/RSDK/,$(addsuffix .cpp,$(RSDK_NAMES))) \
 # As upstream's CMake configures it, with:
 #   RSDK_USE_SDL2=1          SDL 2 for the window, the sound and controllers
 #                            (on Linux upstream's default is GLFW and OpenGL)
-#   RETRO_REVISION=3         RSDKv5U, upstream's default
+#   RETRO_REVISION=1/2/3     pre-Plus, Plus and RSDKv5U respectively
 #   RETRO_USE_MOD_LOADER=1   the decompilation's mod loader, for the
 #                            project's mods (chimera#590), with
 #   RSDK_CHIMERA_MOD_FS=1    its mods folder answered by the core from the
@@ -92,7 +92,7 @@ RSDK_CXXFLAGS_COMMON := -std=gnu++17 -O2 $(NO_BUILTIN_MATH) $(RSDK_DEFS) -I. -I$
 
 # ---- Sonic Mania's logic (the Sonic Mania decompilation, extern/SonicMania):
 # Game.c and Objects/All.c, as upstream's CMakeLists.txt builds it without
-# GAME_INCREMENTAL_BUILD, as the last Steam release (GAME_VERSION 6). Upstream
+# GAME_INCREMENTAL_BUILD, with GAME_VERSION matched to REV. Upstream
 # turns off MSVC's merging of identical functions, because the game compares
 # function addresses ("not drowning when suspended to a pull chain in HCZ");
 # GCC's -O2 does the same merging (-fipa-icf), so it is off here too.

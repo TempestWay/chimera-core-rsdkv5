@@ -41,11 +41,6 @@
 
 #include "rsdk-driver.h"
 
-/* A text a person reads is a key of languages/en.json, each of its
- * arguments after a TEXT_ARG (chimera docs/translations.md). TEXT_ARG is a
- * string of its own so the byte after it is never read as more of its hex. */
-#define TEXT_ARG "\x1f"
-
 using namespace RSDK;
 
 namespace {
@@ -122,18 +117,12 @@ extern "C" {
 void gamestate_from_game(void);
 void gamestate_to_game(void);
 
-int rsdkdrv_init(char *err, int errsize)
+static int start_engine(const struct rsdk_settings *settings, char *err, int errsize)
 {
 	for (int i = 0; i < RSDK_VIDEO_MAX_WIDTH * RSDK_VIDEO_MAX_HEIGHT; i++) g_video[i] = 0xFF000000u;
-	rsdk_settings_read(&g.settings);
-	if (g.settings.screen_width < 320 || g.settings.screen_width > 424)
-	{
-		snprintf(err, (size_t)errsize, "error.setting_screenwidth_is_it" TEXT_ARG "%d", g.settings.screen_width);
-		return 0;
-	}
+	g.settings = *settings;
 	g.video_w = g.settings.screen_width;
 	g.video_h = RSDK_VIDEO_HEIGHT;
-
 
 	/* upstream's RSDK_main: the game's logic handed to the engine, the
 	 * engine's function table made, then the engine started */
@@ -244,7 +233,7 @@ uint64_t rsdkdrv_frames(void) { return g.frames; }
 #include "revisions.h"
 #define BIND(result, name, args, call) rsdkdrv_##name,
 extern const struct mania_engine ENGINE_NAME(RETRO_REVISION) = {
-	rsdkdrv_init, MANIA_API(BIND)
+	start_engine, MANIA_API(BIND)
 };
 #undef BIND
 } // extern "C"
